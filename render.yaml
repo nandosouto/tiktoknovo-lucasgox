@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: tiktok-ads-webhook
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.0
+      # IMPORTANTE: Configure as seguintes variáveis de ambiente no painel do Render:
+      # - TIKTOK_PIXEL_ID: D4NKLOJC77U3F3CUCT70
+      # - TIKTOK_ACCESS_TOKEN: b4fa795684f0f55a955afc94a959e09b7688581d
+      # Vá em: Settings > Environment > Add Environment Variable
